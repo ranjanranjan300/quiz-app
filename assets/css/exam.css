@@ -1,0 +1,265 @@
+body{
+
+    margin:0;
+
+    background:#f5f7fb;
+
+    font-family:Arial,sans-serif;
+    user-select: none;
+
+}
+
+.exam-header{
+
+    height:50px;
+
+    background:#1565c0;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 30px;
+
+}
+
+.logo{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+.exam-timer{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+}
+
+.exam-container{
+
+    display:flex;
+
+    height:calc(100vh - 70px);
+
+}
+
+.exam-left{
+
+    flex:3;
+
+    padding:30px;
+
+    overflow:auto;
+
+}
+
+.exam-right{
+
+    width:320px;
+
+    background:#fff;
+
+    border-left:1px solid #ddd;
+
+    padding:20px;
+
+    overflow:auto;
+
+}
+
+#palette{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+.palette-btn{
+
+    width:45px;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#e0e0e0;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+.palette-btn.active{
+
+    background:#1565c0;
+
+    color:#fff;
+
+}
+
+.btn-danger{
+
+    width:100%;
+
+    /* margin-top:10px; */
+
+    background:#d32f2f;
+
+}
+
+.question-card{
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:12px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    counter-reset: option-counter;
+    min-height: 500px;
+    position: relative;
+
+}
+
+.option{
+
+    display:block;
+
+    margin:15px 0;
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    cursor:pointer;
+    counter-increment: option-counter;
+
+}
+.option::before{
+
+    content:counter(option-counter,upper-alpha) ". ";
+
+    font-weight:bold;
+
+    margin-right:5px;
+
+}
+
+
+
+
+
+.option:hover{
+
+    background:#f2f8ff;
+
+}
+
+.navigation{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+  
+   
+  margin-top:auto; 
+
+
+}
+
+.navigation .btn{
+
+    flex:1;
+
+}
+
+/*==========================================
+Mobile View
+==========================================*/
+
+@media (max-width: 768px) {
+
+    /* Hide Right Panel */
+    .exam-right{
+
+        display:none;
+
+    }
+
+    /* Question takes full width */
+    .exam-left{
+
+        width:100%;
+
+        flex:1;
+
+        padding:15px;
+
+    }
+
+    /* Reduce header size */
+    .exam-header{
+
+        padding:0 15px;
+
+    }
+
+    .logo{
+
+        font-size:18px;
+
+    }
+
+    .exam-timer{
+
+        font-size:20px;
+
+    }
+
+    
+
+    .navigation{
+
+        gap:8px;
+        
+
+    }
+
+    .navigation .btn{
+
+        font-size:14px;
+
+        padding:10px;
+
+    }
+     #submitBtn{
+
+        display:none;
+
+    }
+
+
+
+}

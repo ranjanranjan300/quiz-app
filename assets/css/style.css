@@ -1,0 +1,458 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:#eceff1;
+
+color:#222;
+user-select: none;
+
+}
+
+.container{
+
+width:92%;
+max-width:1300px;
+margin:auto;
+
+}
+
+header{
+
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+
+padding:18px 0;
+
+color:#fff;
+
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+}
+
+.logo{
+
+font-size:30px;
+
+font-weight:bold;
+
+}
+
+.subtitle{
+
+opacity:.9;
+
+margin-top:6px;
+
+}
+
+.hero{
+
+padding:50px 0;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+margin-bottom:15px;
+
+color:#1d4ed8;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+color:#666;
+
+margin-bottom:25px;
+
+}
+
+#searchBox{
+
+width:100%;
+max-width:650px;
+
+padding:18px;
+
+border:none;
+
+border-radius:12px;
+
+box-shadow:0 4px 12px rgba(0,0,0,.1);
+
+font-size:18px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fill,minmax(300px,1fr));
+
+gap:25px;
+
+margin-top:40px;
+
+}
+
+.card{
+
+background:white;
+
+padding:25px;
+
+border-radius:18px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card i{
+
+font-size:42px;
+
+color:#2563eb;
+
+margin-bottom:15px;
+
+}
+
+.card h2{
+
+margin-bottom:10px;
+
+font-size:24px;
+
+}
+
+.card p{
+
+color:#666;
+
+line-height:24px;
+
+margin-bottom:20px;
+
+}
+
+.btn{
+
+display:inline-block;
+
+padding:12px 22px;
+
+background:#2563eb;
+
+color:white;
+
+border-radius:8px;
+
+text-decoration:none;
+
+font-weight:bold;
+user-select: none;
+
+}
+
+.btn:hover{
+
+background:#1d4ed8;
+
+}
+
+.section-title{
+
+margin-top:40px;
+
+margin-bottom:25px;
+
+font-size:34px;
+
+color:#0a101f;
+
+}
+
+.quiz-card{
+
+background:#fff;
+
+padding:25px;
+
+border-radius:16px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.quiz-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.badge{
+
+display:inline-block;
+
+padding:6px 12px;
+
+border-radius:20px;
+
+background:#dbeafe;
+
+color:#2563eb;
+
+margin:5px;
+
+font-size:14px;
+
+font-weight:bold;
+
+}
+
+.questionCard{
+
+background:#fff;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+margin-top:30px;
+
+}
+
+.question{
+
+font-size:24px;
+
+margin:25px 0;
+
+line-height:1.7;
+
+}
+
+.option{
+
+display:block;
+
+padding:18px;
+
+margin:15px 0;
+
+border:2px solid #ddd;
+
+border-radius:12px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.option:hover{
+
+background:#eff6ff;
+
+border-color:#2563eb;
+
+}
+
+.navigation{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:30px;
+
+}
+
+.back-btn{
+
+display:inline-block;
+
+margin-bottom:20px;
+
+text-decoration:none;
+
+color:#1565c0;
+
+font-weight:600;
+
+}
+
+.back-btn:hover{
+
+text-decoration:underline;
+
+}
+
+.quiz-card{
+
+background:#fff;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.quiz-card:hover{
+
+transform:translateY(-5px);
+
+}
+
+.badge{
+
+display:inline-block;
+
+margin-top:10px;
+
+padding:6px 12px;
+
+background:#e3f2fd;
+
+color:#1565c0;
+
+border-radius:20px;
+
+font-size:14px;
+
+font-weight:bold;
+
+}
+
+.quiz-info{
+
+    margin:15px 0;
+
+}
+
+.quiz-card h2{
+
+    margin-bottom:10px;
+
+    color:#222;
+
+}
+
+.quiz-card p{
+
+    color:#666;
+
+    min-height:45px;
+
+}
+
+.empty{
+
+    width:100%;
+
+    text-align:center;
+
+    padding:40px;
+
+    font-size:18px;
+
+    color:#777;
+
+}
+
+
+/*=============================
+Question Palette
+==============================*/
+
+.palette-btn{
+
+    width:48px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+/* Not Visited */
+
+.palette-btn.not-visited{
+
+    background:#e0e0e0;
+
+    color:#000;
+
+}
+
+/* Visited */
+
+.palette-btn.visited{
+
+    background:#42a5f5;
+
+    color:#fff;
+
+}
+
+/* Answered */
+
+.palette-btn.answered{
+
+    background:#4caf50;
+
+    color:#fff;
+
+}
+
+/* Current */
+
+.palette-btn.current{
+
+    background:#ff9800;
+
+    color:#fff;
+
+    transform:scale(1.08);
+
+}

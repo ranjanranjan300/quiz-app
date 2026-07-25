@@ -1,0 +1,21 @@
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:30px;
+
+}
+
+.logo{
+
+font-size:22px;
+
+}
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
