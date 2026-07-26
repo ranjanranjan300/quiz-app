@@ -21,6 +21,22 @@
 // GLOBAL VARIABLES
 //==========================================================
 
+// this Helper Functions are defined in assets/js/helper.js
+
+function escapeHTML(str) {
+    if (!str) return "";
+    return str.replace(/[&<>"']/g, function (match) {
+        const escapeChars = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+        return escapeChars[match];
+    });
+}
+
 // Stores all questions received from API
 let questions = [];
 
@@ -223,7 +239,7 @@ function renderQuestion() {
 
         <h3>
 
-            ${q.question}
+            ${escapeHTML(q.question)}
 
         </h3>
 
@@ -267,7 +283,7 @@ function renderQuestion() {
 
                 )">
 
-            ${answer.answer}
+           ${escapeHTML(answer.answer)}
 
         </label>
 
