@@ -1,6 +1,7 @@
 body{
 
     margin:0;
+    border: 2px solid aqua;
 
     background:#f5f7fb;
 
@@ -179,11 +180,13 @@ body{
 .navigation{
 
     display:flex;
-  justify-content:space-between;
+
+  justify-content:space-between;
 
     gap:15px;
 
-   margin-top:auto; 
+  
+ margin-top:auto; 
 
 
 }
