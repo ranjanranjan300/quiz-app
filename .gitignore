@@ -1,0 +1,3 @@
+config.json
+.env
+config/ (to ignore an entire configuration folder)
