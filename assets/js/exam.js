@@ -57,6 +57,9 @@ let selectedAnswers = {};
 // review (future)
 let questionStatus = [];
 
+// Prevent duplicate submissions while the result page is opening.
+let isSubmitting = false;
+
 
 //==========================================================
 // APPLICATION STARTS HERE
@@ -102,13 +105,28 @@ async function initializeExam() {
 
 async function loadQuestions() {
 
+    const container = document.getElementById("questionContainer");
+    if (container) {
+        container.innerHTML = `
+            <div class="question-card">
+                <div class="skeleton-card" style="height: 40px; margin-bottom: 20px;"></div>
+                <div class="skeleton-card" style="height: 120px; margin-bottom: 20px;"></div>
+                <div class="skeleton-card" style="height: 50px;"></div>
+            </div>
+        `;
+    }
+
     const response = await getJSON(
 
         API.questions + "?quiz=" + quizId
 
     );
 
-    if (!response.success) {
+    if (!response || !response.success) {
+
+        if (container) {
+            container.innerHTML = `<div class="empty">Unable to load questions.</div>`;
+        }
 
         alert("Questions not found.");
 
@@ -135,12 +153,10 @@ async function loadQuestions() {
     //------------------------------------------------------
     // Start Timer
     //
-    // 1 minute per question
+    // Use the timer value from the API response.
     //------------------------------------------------------
 
-    totalSeconds = questions.length * 60;
-
-    startTimer();
+    setQuizTimer(quizTimer || response.timer || 0);
 
 
     //------------------------------------------------------
@@ -227,15 +243,26 @@ function renderQuestion() {
 
     <div class="question-card">
 
-        <h3 style="text-align: right;">
 
-            Q. ${currentQuestion + 1}
+    <div class="question-header">
 
-            /
+         <span>
 
-            ${questions.length}
+            Q. ${currentQuestion + 1}/${questions.length}
+        </span>
+        <span class="timer-icon">
 
-        </h3>
+        <i class="fa-regular fa-clock"></i>
+
+        <span id="timer">
+
+            00:00
+
+        </span></span>
+
+            
+
+    </div>
 
         <h3>
 
@@ -295,6 +322,8 @@ function renderQuestion() {
     // Navigation Buttons
     //------------------------------------------------------
 
+   
+
     html += `
 
     <div class="navigation">
@@ -305,7 +334,7 @@ function renderQuestion() {
 
             onclick="previousQuestion()">
 
-            ← Previous
+            ← Prev
 
         </button>
 
@@ -318,17 +347,21 @@ function renderQuestion() {
         </button>
 
 
+
+        </button>
+
+
         <button
 
             class="btn"
 
             onclick="nextQuestion()">
 
-            Save & Next →
+            Next →
 
         </button>
 
-    </div>
+        </div>
 
     </div>
 
@@ -339,6 +372,11 @@ function renderQuestion() {
         "questionContainer"
 
     ).innerHTML = html;
+
+    // Rendering a new question recreates the timer element. Restore the
+    // current countdown value instead of showing the template's 00:00.
+    // This only updates the display; the existing timer interval keeps running.
+    updateTimerDisplay();
 
     //------------------------------------------------------
     // Highlight Current Question
@@ -533,6 +571,13 @@ function submitConfirmation() {
 
 function submitQuiz() {
 
+    if (isSubmitting) {
+        return;
+    }
+
+    isSubmitting = true;
+    stopTimer();
+
     let correct = 0;
     let incorrect = 0;
     let unanswered = 0;
@@ -610,7 +655,7 @@ function submitQuiz() {
 
         percentage: percentage,
 
-        timeConsumed: document.getElementById("timer").innerText,
+        timeConsumed: getElapsedTimeDisplay(),
 
         answers: selectedAnswers,
 
@@ -634,9 +679,8 @@ function submitQuiz() {
     // Redirect
     //------------------------------------------------------
 
-    window.location.href = "result.php";
+    // Replace the exam entry so the browser Back button cannot restore an
+    // already-submitted quiz from its page cache.
+    window.location.replace("result.php");
 
 }
-
-
-

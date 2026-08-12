@@ -19,19 +19,29 @@ document.addEventListener("DOMContentLoaded", () => {
 // ----------------------------
 async function loadQuizzes() {
 
+    const container = document.getElementById("quizContainer");
+    if (container) {
+        container.innerHTML = `
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        `;
+    }
+
     try {
 
         const response = await getJSON(
             API.quizzes + "?category=" + categoryId
         );
 
-        if (!response.success) {
+        if (!response || !response.success) {
 
-            document.getElementById("quizContainer").innerHTML = `
-                <div class="empty">
-                    No quizzes found.
-                </div>
-            `;
+            if (container) {
+                container.innerHTML = `
+                    <div class="empty">
+                        No quizzes found.
+                    </div>
+                `;
+            }
 
             return;
 
@@ -46,11 +56,13 @@ async function loadQuizzes() {
 
         console.error(error);
 
-        document.getElementById("quizContainer").innerHTML = `
-            <div class="empty">
-                Unable to connect to server.
-            </div>
-        `;
+        if (container) {
+            container.innerHTML = `
+                <div class="empty">
+                    Unable to connect to server.
+                </div>
+            `;
+        }
 
     }
 
@@ -71,7 +83,7 @@ function renderQuizzes(data) {
 
             <h2>${quiz.title}</h2>
 
-             <p>${quiz.description ?? ""}</p>
+        <!--     <p>Module: ${quiz.description ?? ""}</p>  Commented out -->
 
             <div class="quiz-info">
 
@@ -79,7 +91,16 @@ function renderQuizzes(data) {
 
                     <i class="fa-solid fa-list-check"></i>
 
-                    ${quiz.question_count} Questions 
+                    ${quiz.question_count} Ques.
+                    
+
+                </span>
+                 <span class="badge">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    
+                    ${quiz.timer/60} Min
 
                 </span>
 
@@ -112,7 +133,6 @@ function renderQuizzes(data) {
 // ----------------------------
 function startQuiz(quizId) {
 
-    window.location.href =
-        "exam.php?quiz=" + quizId;
+    window.location.href = "exam.php?quiz=" + quizId;
 
 }

@@ -45,58 +45,45 @@ document.getElementById("incorrect").innerText =
 document.getElementById("time").innerText =
     result.timeConsumed;
 
+renderGradeBadge(parseFloat(result.percentage) || 0);
 
-//==========================================================
-// Build Question Palette
-//==========================================================
+function renderGradeBadge(score) {
+    let text = "";
+    let css = "";
+    let icon = "";
 
-buildPalette();
+    if (score >= 90) {
+        text = "Outstanding Performance!";
+        css = "grade-outstanding";
+        icon = "fa-trophy";
+    } else if (score >= 75) {
+        text = "Excellent Job!";
+        css = "grade-excellent";
+        icon = "fa-medal";
+    } else if (score >= 60) {
+        text = "Good Effort!";
+        css = "grade-good";
+        icon = "fa-thumbs-up";
+    } else {
+        text = "Keep Practicing!";
+        css = "grade-needs-improvement";
+        icon = "fa-seedling";
+    }
 
-function buildPalette() {
-
-    let html = "";
-
-    result.questions.forEach((question, index) => {
-
-        const userAnswer =
-            result.answers[question.id];
-
-        const correctAnswer =
-            question.answers.find(a => a.correct == 1);
-
-        let css = "skipped";
-
-        if (userAnswer) {
-
-            if (userAnswer == correctAnswer.id) {
-
-                css = "correct";
-
-            } else {
-
-                css = "wrong";
-
-            }
-
-        }
-
-        html += `
-
-            <div
-                class="palette-item ${css}"
-                onclick="scrollToQuestion(${index})">
-
-                ${index + 1}
-
+    const badgeContainer = document.getElementById("gradeBadgeContainer");
+    if (badgeContainer) {
+        badgeContainer.innerHTML = `
+            <div class="grade-badge ${css}">
+                <i class="fa-solid ${icon}"></i>
+                <span>${text}</span>
             </div>
-
         `;
-
-    });
-
-    document.getElementById("palette").innerHTML = html;
-
+    }
 }
+
+
+
+
 
 
 

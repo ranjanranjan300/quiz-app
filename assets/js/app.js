@@ -141,13 +141,7 @@ async function startQuiz(quizId) {
     questions = response.data;
     currentQuestion = 0;
 
-    console.log("3. Questions loaded:", questions.length);
-
-    const section = document.getElementById("questionSection");
-    console.log("4. questionSection =", section);
-
-    const container = document.getElementById("questionContainer");
-    console.log("5. questionContainer =", container);
+   
 
     section.style.display = "block";
 

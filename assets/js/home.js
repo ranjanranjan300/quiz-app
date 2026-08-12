@@ -23,13 +23,24 @@ document.addEventListener("DOMContentLoaded", () => {
 // ----------------------------
 async function loadCategories() {
 
+    const container = document.getElementById("categoryContainer");
+    if (container) {
+        container.innerHTML = `
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        `;
+    }
+
     try {
 
         const response = await getJSON(API.categories);
 
-        if (!response.success) {
+        if (!response || !response.success) {
 
-            alert("Unable to load categories.");
+            if (container) {
+                container.innerHTML = `<div class="empty">Unable to load categories.</div>`;
+            }
 
             return;
 
@@ -44,7 +55,9 @@ async function loadCategories() {
 
         console.error(error);
 
-        alert("Failed to connect with server.");
+        if (container) {
+            container.innerHTML = `<div class="empty">Failed to connect with server.</div>`;
+        }
 
     }
 
@@ -80,19 +93,19 @@ function renderCategories(data) {
 
                 <div class="card-icon">
 
-                    <i class="fa-solid fa-book "></i>
+                    <img src="${(typeof BASE_URL !== 'undefined' ? BASE_URL : '')}/${category.icon}">
 
                 </div>
 
                 <h2>
 
-                    ${category.title}
+                     ${category.title} 
 
                 </h2>
 
                 <p>
 
-                    ${category.description ?? ""}
+                 <!--   ${category.description ?? ""}-->
 
                 </p>
 
@@ -101,7 +114,7 @@ function renderCategories(data) {
 
                     onclick="openCategory(${category.id})">
 
-                    Open Categoryy
+                    Open Category
 
                 </button>
 
