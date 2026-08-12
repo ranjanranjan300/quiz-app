@@ -1,11 +1,11 @@
 <?php
 
 /*====================================
-Database Configuration to run this site Locally
+Database Configuration to run this site Locally using XAMPP 
 =====================================*/
 
 $host = getenv('DB_HOST') ?: "localhost";
-$dbname = getenv('DB_NAME') ?: "sameg";
+$dbname = getenv('DB_NAME') ?: "Your_DB_Name";
 $username = getenv('DB_USER') ?: "root";
 $password = getenv('DB_PASS') !== false ? getenv('DB_PASS') : "";
 
