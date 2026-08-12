@@ -1,49 +1,56 @@
 <?php
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 header('Content-Type: application/json');
 
 require_once("../config/database.php");
 
-$sql = "
-SELECT
-    id,
-    title,
-    description,
-    published
-FROM
-    wp_aysquiz_quizcategories
-WHERE
-    published = 1
-";
+try {
+    $sql = "
+    SELECT
+        id,
+        title,
+        description,
+        published,
+        icon
+    FROM
+        wp_aysquiz_quizcategories
+    WHERE
+        published = 1
+     AND id IN (1, 2, 3, 4)
+    ";
 
-$result = $conn->query($sql);
+    $result = $conn->query($sql);
 
-if (!$result) {
+    if (!$result) {
+        throw new Exception("Database query error: " . $conn->error);
+    }
+
+    $categories = [];
+
+    while ($row = $result->fetch_assoc()) {
+        $categories[] = [
+            "id" => (int)$row["id"],
+            "title" => $row["title"],
+            "description" => $row["description"] ?? "",
+            "published" => (bool)$row["published"],
+            "icon" => $row["icon"] ?? ""
+        ];
+    }
+
+    echo json_encode([
+        "success" => true,
+        "count" => count($categories),
+        "data" => $categories
+    ]);
+} catch (Exception $e) {
+    error_log("Categories API Error: " . $e->getMessage());
+    http_response_code(500);
     echo json_encode([
         "success" => false,
-        "error" => $conn->error
+        "message" => "Unable to load categories"
     ]);
-    exit;
+} finally {
+    if (isset($conn) && $conn) {
+        $conn->close();
+    }
 }
-
-$categories = [];
-
-while ($row = $result->fetch_assoc()) {
-
-    $categories[] = [
-        "id" => (int)$row["id"],
-        "title" => $row["title"],
-        "description" => $row["description"]
-    ];
-}
-
-echo json_encode([
-    "success" => true,
-    "count" => count($categories),
-    "data" => $categories
-], JSON_PRETTY_PRINT);
-
-$conn->close();
