@@ -13,6 +13,10 @@ require_once "config/database.php";
 
     <title>Professional Quiz Portal</title>
 
+    <script>
+        const BASE_URL = "<?php echo rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\'); ?>";
+    </script>
+
     <link rel="stylesheet" href="assets/css/style.css">
 
     <link rel="stylesheet" href="assets/css/responsive.css">
@@ -74,6 +78,8 @@ require_once "config/database.php";
         <!-- Categories will load here -->
 
     </div>
+
+
 
 </section>
 

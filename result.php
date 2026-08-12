@@ -52,6 +52,8 @@ href="assets/css/result.css">
 
         </div>
 
+        <div id="gradeBadgeContainer" style="margin-top: 20px;"></div>
+
     </div>
 
     <!-- ==========================
@@ -111,46 +113,6 @@ href="assets/css/result.css">
     </div>
 
     <!-- ==========================
-         QUESTION PALETTE
-    =========================== -->
-
-    <div class="panel">
-
-        <h2>
-
-            <i class="fa-solid fa-table-cells"></i>
-
-            Question Palette
-
-        </h2>
-
-        <div id="palette">
-
-        </div>
-
-    </div>
-
-    <!-- ==========================
-         QUESTION REVIEW
-    =========================== -->
-
-    <div class="panel">
-
-        <h2>
-
-            <i class="fa-solid fa-list-check"></i>
-
-            Question Review
-
-        </h2>
-
-        <div id="questionReview">
-
-        </div>
-
-    </div>
-
-    <!-- ==========================
          BUTTONS
     =========================== -->
 
@@ -175,6 +137,30 @@ href="assets/css/result.css">
         </button>
 
     </div>
+
+
+
+    <!-- ==========================
+         QUESTION REVIEW
+    =========================== -->
+
+    <div class="panel">
+
+        <h2>
+
+            <i class="fa-solid fa-list-check"></i>
+
+            Question Review
+
+        </h2>
+
+        <div id="questionReview">
+
+        </div>
+
+    </div>
+
+    
 
 </div>
 

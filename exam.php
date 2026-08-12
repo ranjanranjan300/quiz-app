@@ -42,21 +42,11 @@ if ($quizId <= 0) {
 
         <i class="fa-solid fa-graduation-cap"></i>
 
-        Professional Quiz Portal
+        Quiz Mania
 
     </div>
 
-    <div class="exam-timer">
-
-        <i class="fa-regular fa-clock"></i>
-
-        <span id="timer">
-
-            00:00
-
-        </span>
-
-    </div>
+   
 
 </header>
 
@@ -71,6 +61,7 @@ if ($quizId <= 0) {
             Loading Questions...
 
         </div>
+        
 
     </div>
 
@@ -88,7 +79,7 @@ if ($quizId <= 0) {
 
         </div>
 
-        <hr>
+        
 
         <button
             id="submitBtn"
@@ -96,9 +87,10 @@ if ($quizId <= 0) {
 
             <i class="fa-solid fa-paper-plane"></i>
 
-            Submit Quiz
+            Submit Quizz
 
         </button>
+
 
     </div>
 
@@ -107,6 +99,7 @@ if ($quizId <= 0) {
 <script>
 
 const quizId = <?= $quizId ?>;
+const quizTimer = 0; // Timer is read from API response (response.timer)
 
 </script>
 
