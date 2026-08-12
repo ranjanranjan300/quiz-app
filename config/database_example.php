@@ -5,7 +5,7 @@ Database Configuration to run this site Locally
 =====================================*/
 
 $host = getenv('DB_HOST') ?: "localhost";
-$dbname = getenv('DB_NAME') ?: "sameg";
+$dbname = getenv('DB_NAME') ?: "Your_db_name";
 $username = getenv('DB_USER') ?: "root";
 $password = getenv('DB_PASS') !== false ? getenv('DB_PASS') : "";
 
