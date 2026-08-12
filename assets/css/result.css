@@ -646,3 +646,42 @@ MOBILE
     }
 
 }
+
+/*==========================================
+GRADE BADGES & PERFORMANCE REMARKS
+==========================================*/
+
+.grade-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.grade-outstanding {
+    background: #fef3c7;
+    color: #b45309;
+    border: 2px solid #fde68a;
+}
+
+.grade-excellent {
+    background: #d1fae5;
+    color: #047857;
+    border: 2px solid #a7f3d0;
+}
+
+.grade-good {
+    background: #e0e7ff;
+    color: #4338ca;
+    border: 2px solid #c7d2fe;
+}
+
+.grade-needs-improvement {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 2px solid #e5e7eb;
+}
