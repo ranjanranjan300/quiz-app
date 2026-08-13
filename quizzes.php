@@ -44,7 +44,7 @@ if ($categoryId <= 0) {
 
             <i class="fa-solid fa-graduation-cap"></i>
 
-            Professional Quiz Portal
+            Quiz Mania
 
         </div>
 
